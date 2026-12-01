@@ -9,7 +9,7 @@
 <article class="card"><div id="pitchTotals" class="pitch-totals"></div><p class="help">B/S 입력과 파울은 1구씩 누적합니다. 안타·타자 아웃·실책·야수선택은 마지막 타구 1구를 S로, 사구는 B로 계산합니다. 볼넷·삼진 버튼은 남은 볼/스트라이크를 채웁니다. 카운트 감소는 현재 타석만 수정하며, 누적 수치는 위 수정 버튼으로 조정하세요. 이전 경기의 미기록 투구수는 직접 입력해 주세요.</p></article><article class="card bottom-tools"><label>투구 속도 <input id="speed" type="number" min="0" max="200"> km/h</label><div><button data-action="blank" id="blankButton">화면 끄기</button><button data-action="normal">기본 화면</button></div></article><article class="card"><div class="card-head"><h2>최근 조작</h2><small>직전 6건</small></div><div id="recentLog"></div></article></div>
 <aside class="card lineup"><div class="card-head"><span class="tag home">HOME</span><h2 id="homeName"></h2></div><div id="homeLineup"></div><button data-action="substitute" data-side="h">선수 교체 · 수비 위치</button><div id="homePitcher" class="pitcher"></div></aside></div></section>
 <section id="setup" class="page"><div class="notice"><strong>안산 리그 경기 준비</strong> · <a href="https://www.unique-play.com/board/9538?disableComment=false&amp;leagueId=31" target="_blank" rel="noopener noreferrer">유니크플레이 대진 공지 열기</a> · <button type="button" data-page="teams">팀 · 선수 명단 등록</button></div><div class="card setup-controls"><label>리그<select id="leagueSelect"></select></label><label>원정팀<select id="awaySelect"></select></label><b>VS</b><label>홈팀<select id="homeSelect"></select></label><button class="primary" data-action="load">명단 불러오기</button><button data-action="leagueAdd">＋ 리그</button></div><div class="notice">8개 팀 · 팀당 임시 선수 30명 · 총 240명. 선수를 눌러 출전 명단에 넣고, ▲ ▼로 타순을 정하세요. 양 팀 각각 1~9명으로 연습 경기도 시작할 수 있습니다.</div><div class="setup-teams" id="entryPanels"></div><div class="setup-footer"><span>팀 원본 명단은 유지되며, 경기용 라인업을 따로 저장합니다.</span><button class="primary" data-action="start">라인업 확정 · 경기 시작 →</button></div></section>
-<section id="teams" class="page"><div class="toolbar"><button class="primary" data-action="teamAdd">＋ 팀 등록</button><button data-action="backup">전체 백업 내려받기</button><label class="button">백업 복원<input id="restore" type="file" accept="application/json" hidden></label></div><details class="card" id="leagueRosterImport" style="margin:0 0 16px"><summary><strong>유니크플레이 팀 · 선수 일괄 등록</strong></summary><p class="help">협회가 제공한 명단만 사용하세요. 엑셀 표를 복사해 붙여넣거나 CSV를 붙여넣을 수 있습니다. 미리보기 전에는 저장하지 않습니다.</p><div class="team-fields"><label>시즌 · 리그 구분<input id="upLeague" maxlength="80" placeholder="예: 2027 안산리그 토요 성곡"></label></div><label>명단 (팀명 · 선수명 · 등번호 · 포지션)<textarea id="upRoster" rows="6" maxlength="120000" placeholder="팀명,선수명,등번호,포지션" style="width:100%;box-sizing:border-box"></textarea></label><p class="help">선수명까지 비운 행은 팀만 추가합니다. 등번호와 포지션이 없으면 비워 두세요. 현재 경기·이전 경기·기존 선수는 덮어쓰지 않습니다.</p><div class="toolbar"><button id="upPreview" type="button">추가 내용 미리보기</button><button id="upApply" type="button" class="primary" disabled>명단 추가</button></div><p id="upMessage" role="status" aria-live="polite"></p></details><div class="manage"><aside class="card" id="teamList"></aside><article class="card" id="teamEditor"></article></div></section>
+<section id="teams" class="page"><div class="toolbar"><button class="primary" data-action="teamAdd">＋ 팀 등록</button><button data-action="backup">전체 백업 내려받기</button><label class="button">백업 복원<input id="restore" type="file" accept="application/json" hidden></label></div><details class="card" id="leagueRosterImport" style="margin:0 0 16px"><summary><strong>유니크플레이 팀 · 선수 일괄 등록</strong></summary><p class="help">협회가 제공한 명단만 사용하세요. 엑셀 표를 복사해 붙여넣거나 CSV를 붙여넣을 수 있습니다. 미리보기 전에는 저장하지 않습니다.</p><div class="team-fields"><label>시즌 · 리그 구분<input id="upLeague" maxlength="80" placeholder="예: 2027 안산리그 토요 성곡"></label></div><label>명단 (팀명 · 선수명 · 등번호 · 포지션)<textarea id="upRoster" rows="6" maxlength="120000" placeholder="팀명,선수명,등번호,포지션" style="width:100%;box-sizing:border-box"></textarea></label><p class="help">선수명까지 비운 행은 팀만 추가합니다. 등번호와 포지션이 없으면 비워 두세요. 현재 경기·이전 경기·기존 선수는 덮어쓰지 않습니다.</p><div class="toolbar"><button id="upPreview" type="button">추가 내용 미리보기</button><button id="upApply" type="button" class="primary" disabled>명단 추가</button></div><button type="button" id="upReplaceSeed">확인된 팀으로 기존 테스트 항목 교체</button><p id="upMessage" role="status" aria-live="polite"></p></details><div class="manage"><aside class="card" id="teamList"></aside><article class="card" id="teamEditor"></article></div></section>
 <section id="history" class="page"><div id="historyList"></div></section>
 <footer class="photo-credit">빈 사진 칸은 인터넷 샘플입니다 · <a href="photo-credits.html" target="_blank">사진 출처</a></footer></main><div id="toast" role="status"></div><script src="demo-rosters.js?v=14"></script><script src="sample-photos.js?v=14"></script><script src="operator.js?v=27"></script><script id="up-import-script">
 (function(){
@@ -58,6 +58,31 @@ a.onclick=()=>{if(!preview||preview.dataset!==JSON.stringify(teams)){ready();m.t
  try{localStorage.setItem(keys[0],JSON.stringify(p.list));localStorage.setItem(keys[1],JSON.stringify(nextLeagues));}
  catch(e){keys.forEach((k,i)=>{try{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i])}catch{}});m.textContent='저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.';return}
  teams=p.list;leagues=nextLeagues;editId=p.firstId;f.value='';preview=null;a.disabled=true;renderTeams();m.textContent='팀 '+p.created+'개와 선수 '+p.added+'명을 이 브라우저에 추가했습니다. 경기 기록은 변경하지 않았습니다.';
+};
+
+function planConfirmedReplacements(teams,seeds){
+ const label='안산리그 · 확인된 팀', names=['GCGR','UDT','제일콘베어'];
+ const working=JSON.parse(JSON.stringify(teams)); const replaced=[];
+ for(const name of names){
+  const seed=seeds.find(t=>t.sample && t.name===name && !t.nameIncomplete);
+  if(!seed) continue;
+  const at=working.findIndex(t=>t.id===seed.id && JSON.stringify(t)===JSON.stringify(seed));
+  const duplicates=working.filter(t=>!t.sample&&t.name===name&&t.league===label);
+  if(at<0||duplicates.length!==1) continue;
+  const dup=duplicates[0]; if(!dup.id.startsWith('up-')||dup.players.length||Object.keys(dup).some(k=>!['id','name','league','players'].includes(k))) continue;
+  working[at]={...dup,id:seed.id};
+  working.splice(working.indexOf(dup),1);
+  replaced.push(name);
+ }
+ return {working,replaced};
+}
+
+get('upReplaceSeed').onclick=()=>{
+ const p=planConfirmedReplacements(teams,DEMO_ROSTERS);
+ if(!p.replaced.length){m.textContent='교체할 초기 테스트 항목이 없거나 팀 명단이 이미 수정돼 있습니다.';return;}
+ if(!persist('ansan-before-confirmed-team-merge',teams)||!persist('ansan-teams-v4',p.working)){m.textContent='저장 공간을 확인하세요. 교체하지 않았습니다.';return;}
+ teams=p.working; ready(); renderTeams();
+ m.textContent=p.replaced.join(', ')+' 기존 항목 교체 완료. 경기 기록과 수정된 명단은 그대로 유지했습니다.';
 };
 })();
 </script></body></html>
