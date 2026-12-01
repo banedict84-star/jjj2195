@@ -119,4 +119,14 @@ table{width:100%;height:130px;border-collapse:collapse;text-align:center;table-l
 .stage-counts b{font-size:35px}
 .stage-counts div>span{gap:5px}
 #board .stage-counts .dot{width:33px;height:33px}
+/* v51: clean runner diamond */
+.stage-state{gap:20px}
+.stage-state>.stage-bases{width:96px;height:83px}
+.stage-state>.stage-bases:before{width:47px;height:47px;left:23.5px;top:17px;transform:rotate(45deg) scaleX(1.09);border:1px solid #6e89a8a8;background:#87a9d00d;border-radius:3px;box-sizing:border-box}
+.stage-state>.stage-bases i:not(.base-plate){width:19px;height:19px;border:1.5px solid #becde0;background:#10243b;border-radius:3px;box-shadow:none}
+.stage-state>.stage-bases .base-1{left:85%;top:50%}
+.stage-state>.stage-bases .base-2{left:50%;top:12%}
+.stage-state>.stage-bases .base-3{left:15%;top:50%}
+.stage-state>.stage-bases i.occupied:not(.base-plate){background:#ffda32;border-color:#fff0a2;box-shadow:0 0 8px #ffda3255}
+.stage-state>.stage-bases .base-plate{left:50%;top:88%;width:16px;height:13px;border:0;background:#d3e2f3;clip-path:polygon(0 0,100% 0,100% 59%,50% 100%,0 59%);transform:translate(-50%,-50%);box-shadow:none}
 </style></head><body><svg id="displayViewport" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" preserveAspectRatio="xMinYMin meet" role="img" aria-label="야구 전광판"><foreignObject x="0" y="0" width="1120" height="624"><div xmlns="http://www.w3.org/1999/xhtml" id="board"></div><video xmlns="http://www.w3.org/1999/xhtml" id="hr-stage" hidden playsinline preload="auto" src="assets/ansan-hami-420.mp4" aria-label="함이 홈런 축하 영상"></video></foreignObject></svg><script src="sample-photos.js?v=18"></script><script>function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p[3])?p[3]:'';return {src,sample:false};}</script><script src="team-mascots.js?v=1"></script><script src="display.js?v=unified-stage-48"></script></body></html>
