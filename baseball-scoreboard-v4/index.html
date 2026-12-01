@@ -1026,7 +1026,7 @@ body:has(#record.active) main .page-heading h1::before{width:9px;height:9px;bord
 #record:is([data-batting-side="a"],[data-batting-side="h"]) .count-card #countRows .crow button[data-action="count"]:hover:not(:disabled){filter:brightness(1.12)}
 </style>
 <style id="record-stride-and-offense-switch-130">
-#record:is([data-batting-side="a"],[data-batting-side="h"]) .center .inning-card .inning-control>button[data-action="side"]{background:var(--offense-head);border-color:var(--offense-head);color:#fff}
+#record:is([data-batting-side="a"],[data-batting-side="h"]) .center .inning-card .inning-control>button[data-action="side"]{background:var(--offense-plus,var(--offense-head));border-color:var(--offense-plus,var(--offense-head));color:#fff}
 #record:is([data-batting-side="a"],[data-batting-side="h"]) .center .inning-card .inning-control>button[data-action="side"]:hover:not(:disabled){filter:brightness(1.12)}
 #record .center .hit-card>.card-head{border-radius:999px!important;padding-inline:clamp(10px,1.8cqw,20px)}
 #record .center .hit-card .result-buttons>button{border-radius:999px}
