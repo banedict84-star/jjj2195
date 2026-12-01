@@ -249,22 +249,15 @@ body:has(#record.active) .operator-rail+main{padding-top:12px}
 #record .lineup .card-head .record-team-logo .team-logo{width:35px;height:35px;flex-basis:35px}
 #record .lineup .card-head .tag{font-size:8px;padding:2px 4px}
 }
-</style><style id="record-per-player-actions">
-#record .record-lineup-slot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:3px;min-width:0}
-#record .record-lineup-slot .lineup-row{min-width:0}
-#record .record-row-tools{display:flex;align-items:center;gap:3px}
-#record .record-order-arrows{display:grid;gap:2px}
-#record .record-order-arrows button{padding:0;width:21px;min-height:15px;line-height:1;font-size:9px;border-radius:4px;background:#f2f6f9;color:#29455d}
-#record .record-order-arrows button:not(:disabled):hover{background:#dfeaf3}
-#record .record-row-sub{min-height:28px;padding:2px 5px;color:#204560;font-size:11px;white-space:nowrap;border-radius:5px;background:#edf3f7}
-#record .record-lineup-slot:has(.lineup-row.current) .record-row-sub{border-color:#9fb9ce}
-@media(max-width:600px){
-#record .record-row-tools{gap:2px}
-#record .record-order-arrows button{width:17px}
-#record .record-row-sub{font-size:10px;padding-inline:3px}
-#record .record-lineup-slot .lineup-row{grid-template-columns:12px 22px minmax(0,1fr) 18px}
-#record .record-lineup-slot .lineup-row strong{font-size:14px}
-}
+</style><style id="record-lineup-toolbar">
+#record .lineup-toolbar[hidden]{display:none}
+#record .lineup-toolbar{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;flex-wrap:wrap;margin:0 0 5px;padding:4px 0;border-bottom:1px solid #e8ecf0}
+#record .lineup-selection{color:#38566c;font-size:11px;font-weight:730;min-width:0;overflow-wrap:anywhere}
+#record .lineup-toolbar-actions{display:flex;gap:3px;flex-wrap:wrap}
+#record .lineup-toolbar-actions button{min-height:25px;padding:2px 5px;font-size:11px;font-weight:720;border-radius:5px;background:#edf3f7;color:#1e4058;white-space:nowrap}
+#record .lineup-toolbar-actions button:not(:disabled):hover{background:#dfebf4}
+#record .lineup-row[aria-pressed="true"]{outline:1px solid #c49951;outline-offset:-1px;background:#f7ecd7}
+#record .lineup-row.current[aria-pressed="true"]{background:#e6edf4}
 </style><style id="record-inning-next-to-runners">
 #record .center{container-type:inline-size}
 #record .batter-card{display:grid;grid-template-columns:auto minmax(0,1fr);min-height:0}
@@ -296,12 +289,12 @@ body:has(#record.active) .operator-rail+main{padding-top:12px}
 <article class="card dashboard-current"><div class="card-head"><h2>현재 경기</h2></div><div id="dashboardMatch"></div></article>
 <div hidden id="dashboardMetrics"></div><div hidden id="dashboardHistory"></div><div hidden id="dashboardTeams"></div>
 </section><section id="record" class="page"><div class="matchbar"><span id="matchLeague"></span><b id="matchStatus"></b><span class="record-key-help">단축키 <kbd>B</kbd> 볼 · <kbd>S</kbd> 스트라이크 · <kbd>O</kbd> 아웃 · <kbd>F</kbd> 파울</span><div><button data-action="undo">↶ 직전 조작 취소</button><button data-action="finish">경기 종료 · 저장</button></div></div>
-<div class="desk"><aside class="card lineup"><div class="card-head"><span class="tag away">AWAY</span><span id="awayTeamLogo" class="record-team-logo"></span><h2 id="awayName"></h2></div><div id="awayLineup"></div><div id="awayPitcher" class="pitcher"></div></aside>
+<div class="desk"><aside class="card lineup"><div class="card-head"><span class="tag away">AWAY</span><span id="awayTeamLogo" class="record-team-logo"></span><h2 id="awayName"></h2></div><div id="awayLineupToolbar" class="lineup-toolbar" role="group" aria-label="원정팀 타순 도구" hidden></div><div id="awayLineup"></div><div id="awayPitcher" class="pitcher"></div></aside>
 <div class="center"><div class="scorewrap" id="scoreTable"></div><article class="card batter-card"><div id="batterPhoto" class="portrait"></div><div class="batter-info"><small class="current-batter-tag">현재 타자</small><h2 id="batterName"></h2><p id="batterMeta"></p><span class="event" id="eventLabel"></span></div></article>
 <div class="state-grid"><article class="card count-card"><div class="card-head"><h2>볼 · 스트라이크 · 아웃</h2><button class="text-btn" data-action="clearCount">B/S 초기화</button></div><div id="countRows"></div></article><article class="card runner-card"><div class="card-head"><h2>주자</h2><button class="text-btn" data-action="clearBases">비우기</button></div><div class="diamond"><div class="diamond-line"></div><button data-action="base" data-value="1" id="base2">2루</button><button data-action="base" data-value="2" id="base3">3루</button><button data-action="base" data-value="0" id="base1">1루</button><span>HOME</span></div></article><article class="card inning-card"><div class="card-head"><h2>경기 진행</h2></div><div class="inning-control"><strong id="inningLabel"></strong><div><button data-action="inning" data-value="-1" aria-label="이닝 감소">−</button><button data-action="inning" data-value="1" aria-label="이닝 증가">＋</button></div><button data-action="side">공수 교대 ⇄</button></div></article></div>
 <article class="card hit-card"><div class="card-head"><h2>타격 결과</h2><div class="record-result-lights" role="group" aria-label="타격 판정 표시"><span data-verdict="H" title="H 안타" aria-label="H 안타">H</span><span data-verdict="E" title="E 실책" aria-label="E 실책">E</span><span data-verdict="FC" title="FC 야수선택" aria-label="FC 야수선택">FC</span></div><button class="text-btn" data-action="next">다음 타자 →</button></div><div class="result-buttons"><button data-action="hit" data-value="1" class="hit">안타<small>1B</small></button><button data-action="hit" data-value="2" class="hit">2루타<small>2B</small></button><button data-action="hit" data-value="3" class="hit">3루타<small>3B</small></button><button data-action="homer" class="homer">홈런<small>HOME RUN</small></button><button data-action="walk">볼넷<small>BB</small></button><button data-action="hbp">사구<small>HBP</small></button><button data-action="strikeout">삼진<small>K</small></button><button data-action="out">타자 아웃<small>OUT</small></button><button data-action="foul">파울<small>FOUL</small></button><button data-action="error">실책 출루<small>E</small></button><button data-action="fc">야수 선택<small>FC</small></button><button data-action="runnerOut">주자 아웃<small>OUT</small></button></div></article>
 <div class="record-dock"><article class="card pitch-card"><div id="pitchTotals" class="pitch-totals"></div></article><article class="card bottom-tools"><label>투구 속도 <input id="speed" type="number" min="0" max="200"> km/h</label><div><button data-action="blank" id="blankButton">화면 끄기</button><button data-action="normal">기본 화면</button></div></article><div id="recentLog" hidden></div></div></div>
-<aside class="card lineup"><div class="card-head"><span class="tag home">HOME</span><span id="homeTeamLogo" class="record-team-logo"></span><h2 id="homeName"></h2></div><div id="homeLineup"></div><div id="homePitcher" class="pitcher"></div></aside></div></section>
+<aside class="card lineup"><div class="card-head"><span class="tag home">HOME</span><span id="homeTeamLogo" class="record-team-logo"></span><h2 id="homeName"></h2></div><div id="homeLineupToolbar" class="lineup-toolbar" role="group" aria-label="홈팀 타순 도구" hidden></div><div id="homeLineup"></div><div id="homePitcher" class="pitcher"></div></aside></div></section>
 <section id="setup" class="page"><div class="notice"><strong>안산 리그 경기 준비</strong> · <a href="https://www.unique-play.com/board/9538?disableComment=false&amp;leagueId=31" target="_blank" rel="noopener noreferrer">유니크플레이 대진 공지 열기</a> · <button type="button" data-page="teams">팀 · 선수 명단 등록</button></div><div class="card setup-controls"><label>리그<select id="leagueSelect"></select></label><label>원정팀<select id="awaySelect"></select></label><b>VS</b><label>홈팀<select id="homeSelect"></select></label><button class="primary" data-action="load">명단 불러오기</button><button data-action="leagueAdd">＋ 리그</button></div><div class="notice">팀 · 선수 관리에서 확인된 명단을 먼저 등록하세요. 선수를 눌러 출전 명단에 넣고, ▲ ▼로 타순을 정하세요. 양 팀 각각 1~9명으로 연습 경기도 시작할 수 있습니다.</div><div class="setup-teams" id="entryPanels"></div><div class="setup-footer"><span>팀 원본 명단은 유지되며, 경기용 라인업을 따로 저장합니다.</span><button class="primary" data-action="start">라인업 확정 · 경기 시작 →</button></div></section>
 <section id="teams" class="page"><div class="toolbar"><button class="primary" data-action="teamAdd">＋ 팀 등록</button><button data-action="backup">전체 백업 내려받기</button><label class="button">백업 복원<input id="restore" type="file" accept="application/json" hidden></label></div><details class="card" id="leagueRosterImport" style="margin:0 0 16px"><summary><strong>유니크플레이 팀 · 선수 일괄 등록</strong></summary><p class="help">협회가 제공한 명단만 사용하세요. 엑셀 표를 복사해 붙여넣거나 CSV를 붙여넣을 수 있습니다. 미리보기 전에는 저장하지 않습니다.</p><div class="team-fields"><label>시즌 · 리그 구분<input id="upLeague" maxlength="80" placeholder="예: 2027 안산리그 토요 성곡"></label></div><label>명단 (팀명 · 선수명 · 등번호 · 포지션 · 선택 정보)<textarea id="upRoster" rows="6" maxlength="120000" placeholder="팀명,선수명,등번호,포지션,경기수,등급,출신학교,가입일,생년월일" style="width:100%;box-sizing:border-box"></textarea></label><p class="help">선수명까지 비운 행은 팀만 추가합니다. 등번호와 포지션이 없으면 비워 두세요. 뒤에 경기수·등급·출신학교·가입일·생년월일을 순서대로 붙일 수 있습니다. 현재 경기·이전 경기·기존 선수는 덮어쓰지 않습니다.</p><div class="toolbar"><button id="upPreview" type="button">추가 내용 미리보기</button><button id="upApply" type="button" class="primary" disabled>명단 추가</button></div><button type="button" id="upReplaceSeed">확인된 팀으로 기존 테스트 항목 교체</button><p id="upMessage" role="status" aria-live="polite"></p></details><div class="manage"><aside class="card" id="teamList"></aside><article class="card" id="teamEditor"></article></div></section>
 <section id="history" class="page"><div id="historyList"></div></section>
@@ -469,37 +462,60 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
     [players[index],players[to]]=[players[to],players[index]];
     return turn===index?to:turn===to?index:turn;
   }
+  const toolbarSelection={a:null,h:null};
+  let selectedGame=null;
   function buildRowTools(side,key){
-    if(!game)return;
+    const bar=document.getElementById(key+'LineupToolbar');
+    bar.hidden=!game;
+    if(!game){bar.replaceChildren();return;}
+    if(selectedGame!==game.id){selectedGame=game.id;toolbarSelection.a=toolbarSelection.h=null;}
     const host=document.getElementById(key+'Lineup');
     const rows=Array.from(host.querySelectorAll(':scope > .lineup-row'));
-    rows.forEach((row,index)=>{
-      const shell=document.createElement('div');shell.className='record-lineup-slot';
-      const tools=document.createElement('div');tools.className='record-row-tools';
-      const arrows=document.createElement('div');arrows.className='record-order-arrows';
-      function add(parent,label,name,run,locked){
-        const button=document.createElement('button');
-        button.type='button';button.textContent=label;button.title=name;button.setAttribute('aria-label',name);
-        button.disabled=Boolean(locked||game.finished);
-        button.addEventListener('click',run);parent.append(button);return button;
-      }
-      function move(step){
-        const list=line(side),to=index+step;
-        if(!game||game.finished||!list[index]||!list[to])return;
-        const label=game.teamNames[side]+' '+list[index][1]+' 타순 '+(index+1)+'번 → '+(to+1)+'번';
-        act(label,()=>{game.turns[side]=swapBattingSlots(list,game.turns[side],index,to);});
-        host.querySelectorAll('.record-lineup-slot')[to]?.querySelector(step<0?'.record-up:not(:disabled)':'.record-down:not(:disabled)')?.focus({preventScroll:true});
-      }
-      add(arrows,'▲',(index+1)+'번 타순 위로',()=>move(-1),index===0).className='record-up';
-      add(arrows,'▼',(index+1)+'번 타순 아래로',()=>move(1),index===rows.length-1).className='record-down';
-      tools.append(arrows);
-      add(tools,'교체',(index+1)+'번 '+(line(side)[index]?.[1]||'선수')+' 교체',()=>{
-        showSubstitution(side);
-        const slot=document.querySelector('#substitutionDialog[open] #subSlot');
-        if(slot){slot.value=String(index);slot.dispatchEvent(new Event('change',{bubbles:true}));}
-      }).className='record-row-sub';
-      row.replaceWith(shell);shell.append(row,tools);
+    const list=line(side);
+    if(!list[toolbarSelection[side]])toolbarSelection[side]=null;
+    bar.replaceChildren();
+    const status=document.createElement('span');
+    status.className='lineup-selection';status.setAttribute('aria-live','polite');bar.append(status);
+    const actions=document.createElement('div');actions.className='lineup-toolbar-actions';bar.append(actions);
+    function add(label,name,run){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=label;button.title=name;button.setAttribute('aria-label',name);
+      button.addEventListener('click',run);actions.append(button);return button;
+    }
+    const selected=()=>toolbarSelection[side];
+    function move(step){
+      const index=selected(),to=index+step;
+      if(!game||game.finished||index==null||!list[index]||!list[to])return;
+      const label=game.teamNames[side]+' '+list[index][1]+' 타순 '+(index+1)+'번 → '+(to+1)+'번';
+      act(label,()=>{game.turns[side]=swapBattingSlots(list,game.turns[side],index,to);toolbarSelection[side]=to;});
+      bar.querySelector(step<0?'.lineup-up:not(:disabled)':'.lineup-down:not(:disabled)')?.focus({preventScroll:true});
+    }
+    const up=add('▲','선택 선수 타순 위로',()=>move(-1));up.className='lineup-up';
+    const down=add('▼','선택 선수 타순 아래로',()=>move(1));down.className='lineup-down';
+    const sub=add('교체','선택 선수 교체',()=>{
+      const index=selected();if(index==null)return;
+      showSubstitution(side);
+      const slot=document.querySelector('#substitutionDialog[open] #subSlot');
+      if(slot){slot.value=String(index);slot.dispatchEvent(new Event('change',{bubbles:true}));}
     });
+    const current=add('타자 지정','선택 선수를 현재 타자로 지정',()=>{
+      const index=selected();
+      if(index==null||side!==(game.half==='초'?'a':'h')||index===game.turns[side])return;
+      act('현재 타자 지정: '+list[index][1],()=>{game.turns[side]=index;});
+    });
+    function sync(){
+      const i=selected(),locked=game.finished||i==null;
+      const label=i==null?'선수 선택':(i+1)+'번 '+list[i][1];
+      status.textContent=label;status.title=label;
+      up.disabled=locked||i===0;down.disabled=locked||i===list.length-1;
+      sub.disabled=locked;current.disabled=locked||side!==(game.half==='초'?'a':'h')||i===game.turns[side];
+      rows.forEach((row,index)=>row.setAttribute('aria-pressed',String(index===i)));
+    }
+    rows.forEach((row,index)=>{
+      row.removeAttribute('data-action');
+      row.addEventListener('click',()=>{toolbarSelection[side]=index;sync();});
+    });
+    sync();
   }
   renderRecord=function(){
     render();
