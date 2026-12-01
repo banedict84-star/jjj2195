@@ -1510,7 +1510,7 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
       button.setAttribute('aria-label',button.textContent+' 투구수 수정');
       button.title=button.textContent+' 투구수 수정';
     }
-    title.replaceChildren(document.createTextNode('시즌 타자 기록'));
+    title.replaceChildren(document.createTextNode('타자 기록'));
     if(p){const name=document.createElement('strong');name.textContent=p[1];title.append(name);}
     meta.replaceChildren();
     if(!p){note.textContent='경기를 시작하면 기록이 표시됩니다.';return;}
