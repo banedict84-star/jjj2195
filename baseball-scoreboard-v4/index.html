@@ -300,6 +300,23 @@ body:has(#record.active) .operator-rail+main{padding-top:12px}
 @container (min-width:550px){
   #record .state-grid{grid-template-columns:minmax(0,1.27fr) repeat(2,minmax(0,1fr))}
 }
+</style><style id="record-state-controls-large">
+#record .state-grid :is(.runner-card,.inning-card){grid-template-rows:auto minmax(132px,1fr)}
+#record .runner-card .diamond{width:min(100%,176px);height:128px;margin:0;place-self:center}
+#record .runner-card .diamond-line{width:39%;height:auto;aspect-ratio:1;left:50%;top:52%;transform:translate(-50%,-50%) rotate(45deg);border-color:#c6d6e5}
+#record .runner-card .diamond button{transform:translate(-50%,-50%);right:auto;min-height:32px;padding:4px 8px;font-size:13px;font-weight:780}
+#record .runner-card .diamond #base2{left:50%;top:15%}
+#record .runner-card .diamond #base3{left:19%;top:52%}
+#record .runner-card .diamond #base1{left:81%;top:52%}
+#record .runner-card .diamond>span{bottom:1px;color:#526a82;font-size:11px;line-height:1.2}
+#record .inning-card .inning-control{width:min(100%,184px);gap:7px}
+#record .inning-card .inning-control strong{font-size:clamp(24px,2.25vw,37px)}
+#record .inning-card .inning-control button{min-height:34px;font-size:14px;padding:4px 8px}
+#record .inning-card .inning-control>div button{min-width:37px}
+@media(max-width:560px){
+#record .runner-card .diamond button{min-height:29px;padding:3px 6px;font-size:12px}
+#record .inning-card .inning-control button{font-size:12px}
+}
 </style></head><body>
 <header class="operator-rail"><a class="brand" href="index.html"><img id="headerLogo" hidden alt="협회 로고"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 9 9-9 11-9-11 9-9Z"/><path d="M8 11h8M12 7v8"/></svg><div>안산시 야구소프트볼협회<small>ANSAN BASEBALL · SOFTBALL</small></div></a><button type="button" id="operatorNavToggle" class="rail-toggle" aria-controls="operatorNavPanel" aria-expanded="false">메뉴</button><button id="operatorNavBackdrop" class="rail-backdrop" type="button" tabindex="-1" aria-label="메뉴 닫기"></button><div id="operatorNavPanel" class="rail-panel"><div class="rail-caption">경기 운영</div><nav aria-label="기록원 주 메뉴"><button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>대시보드</span></button><button data-page="record"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5h16v14zM8 10h8M8 14h5"/></svg><span>기록 입력</span></button><button data-page="setup"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 11h16"/></svg><span>경기 준비</span></button><button data-page="teams"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM21 20v-2a4 4 0 0 0-3-4"/></svg><span>팀 · 선수 관리</span></button><button data-page="history"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span>경기 기록</span></button></nav><a class="primary link" href="display.html?v=18" target="ansan-display">전광판 열기 ↗</a></div></header>
 <main><div class="page-heading"><div><small>ANSAN GAME CENTER</small><h1 id="pageTitle">기록원 대시보드</h1></div><div class="save-state" id="saveState">이 브라우저에 자동 저장</div></div>
