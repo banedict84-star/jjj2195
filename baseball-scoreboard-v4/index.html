@@ -522,6 +522,11 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
     const matches=teams.filter(t=>String(t.name||'').trim()===String(name).trim());
     const exact=matches.filter(t=>t.league===game.league);
     const club=exact.length===1?exact[0]:exact.length===0&&matches.length===1?matches[0]:null;
+    const registered=/^data:image\/(png|jpeg|webp);base64,/.test(club?.logo||'');
+    if(!registered&&String(name).trim().toUpperCase()==='GCGR'){
+      if(!host.querySelector('.gcgr-demo-crest'))host.innerHTML=`<span class="team-logo gcgr-demo-crest" role="img" aria-label="GCGR 임시 로고" title="GCGR 임시 로고"><svg aria-hidden="true" width="100%" height="100%" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect width="64" height="64" rx="8" fill="#10263a"/><path d="M5 14 13 5h38l8 9v32L32 61 5 46Z" fill="#173c58" stroke="#e8b762" stroke-width="2.4"/><circle cx="32" cy="22" r="11" fill="#fff1d8"/><path d="M25 14q8 8 0 16m14-16q-8 8 0 16m-15-12 4-2m-3 8 5-1m-5 5 4 2m11-12-4-2m3 8-5-1m5 5-4 2" fill="none" stroke="#ac513e" stroke-width="1.4" stroke-linecap="round"/><path d="M3 32h58l-5 16H8Z" fill="#0d1c2a" stroke="#e8b762" stroke-width="1.4"/><text x="32" y="44" text-anchor="middle" fill="#fff5e2" font-family="Arial,sans-serif" font-size="14" font-weight="900">GCGR</text></svg></span>`;
+      return;
+    }
     const badge=teamLogo({name,logo:club?.logo});
     if(host.innerHTML!==badge)host.innerHTML=badge;
   }
