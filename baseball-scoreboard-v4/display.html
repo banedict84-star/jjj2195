@@ -109,4 +109,13 @@ table{width:100%;height:130px;border-collapse:collapse;text-align:center;table-l
 .stage-result span.active{background:#ffda32;border-color:#fff29a;color:#162235;box-shadow:0 0 12px #ffda324d}
 .stage-result span.stage-event{background:transparent;border:0;color:#f9e398;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #board .line .row>span:last-child{font-size:18px}
+
+/* v49: count first, then base occupancy */
+.stage-state{grid-template-rows:auto auto;gap:20px;padding-bottom:24px}
+.stage-state>.stage-counts{grid-row:1;gap:8px}
+.stage-state>.stage-bases{grid-row:2}
+.stage-counts>div{grid-template-columns:29px 98px;gap:6px;line-height:33px}
+.stage-counts b{font-size:29px}
+.stage-counts div>span{gap:5px}
+#board .stage-counts .dot{width:28px;height:28px}
 </style></head><body><svg id="displayViewport" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" preserveAspectRatio="xMinYMin meet" role="img" aria-label="야구 전광판"><foreignObject x="0" y="0" width="1120" height="624"><div xmlns="http://www.w3.org/1999/xhtml" id="board"></div><video xmlns="http://www.w3.org/1999/xhtml" id="hr-stage" hidden playsinline preload="auto" src="assets/ansan-hami-420.mp4" aria-label="함이 홈런 축하 영상"></video></foreignObject></svg><script src="sample-photos.js?v=18"></script><script>function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p[3])?p[3]:'';return {src,sample:false};}</script><script src="team-mascots.js?v=1"></script><script src="display.js?v=unified-stage-48"></script></body></html>
