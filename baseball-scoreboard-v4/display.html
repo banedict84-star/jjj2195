@@ -48,4 +48,9 @@ table{width:100%;height:130px;border-collapse:collapse;text-align:center;table-l
 #board .pitch-photo{background:#213e5b}
 #board .pitch-number{color:#c1d5e9}
 #board .empty{background:radial-gradient(ellipse at center,#1b3854,#081522 73%);color:#d3e1ee}
+</style><style id="scoreboard-result-lights">
+#board .hero .result-lights{align-self:center;gap:14px}
+#board .hero .result-light{padding:4px;background:#1a324a;color:#e0ebf5;border-radius:5px;font-size:19px}
+#board .hero .result-light.lit{background:#f1ce86;color:#142436}
+#board .hero .result-light.lit i{background:#17364f;border-color:#17364f;box-shadow:none}
 </style></head><body><svg id="displayViewport" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" preserveAspectRatio="xMinYMin meet" role="img" aria-label="야구 전광판"><foreignObject x="0" y="0" width="1120" height="624"><div xmlns="http://www.w3.org/1999/xhtml" id="board"></div></foreignObject></svg><script src="sample-photos.js?v=18"></script><script>function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p[3])?p[3]:'';return {src,sample:false};}</script><script src="display.js?v=18"></script></body></html>
