@@ -8,7 +8,56 @@
 <article class="card"><div class="card-head"><h2>타격 결과</h2><button class="text-btn" data-action="next">다음 타자 →</button></div><div class="result-buttons"><button data-action="hit" data-value="1" class="hit">안타<small>1B</small></button><button data-action="hit" data-value="2" class="hit">2루타<small>2B</small></button><button data-action="hit" data-value="3" class="hit">3루타<small>3B</small></button><button data-action="homer" class="homer">홈런<small>HOME RUN</small></button><button data-action="walk">볼넷<small>BB</small></button><button data-action="hbp">사구<small>HBP</small></button><button data-action="strikeout">삼진<small>K</small></button><button data-action="out">타자 아웃<small>OUT</small></button><button data-action="foul">파울<small>FOUL</small></button><button data-action="error">실책 출루<small>E</small></button><button data-action="fc">야수 선택<small>FC</small></button><button data-action="runnerOut">주자 아웃<small>OUT</small></button></div><p class="help">안타는 주자를 타격 루수만큼 이동합니다. 실제 진루·득점이 다르면 주자와 점수판을 수정하세요. 실책·야수 선택은 출루와 타순만 반영합니다.</p></article>
 <article class="card"><div id="pitchTotals" class="pitch-totals"></div><p class="help">B/S 입력과 파울은 1구씩 누적합니다. 안타·타자 아웃·실책·야수선택은 마지막 타구 1구를 S로, 사구는 B로 계산합니다. 볼넷·삼진 버튼은 남은 볼/스트라이크를 채웁니다. 카운트 감소는 현재 타석만 수정하며, 누적 수치는 위 수정 버튼으로 조정하세요. 이전 경기의 미기록 투구수는 직접 입력해 주세요.</p></article><article class="card bottom-tools"><label>투구 속도 <input id="speed" type="number" min="0" max="200"> km/h</label><div><button data-action="blank" id="blankButton">화면 끄기</button><button data-action="normal">기본 화면</button></div></article><article class="card"><div class="card-head"><h2>최근 조작</h2><small>직전 6건</small></div><div id="recentLog"></div></article></div>
 <aside class="card lineup"><div class="card-head"><span class="tag home">HOME</span><h2 id="homeName"></h2></div><div id="homeLineup"></div><button data-action="substitute" data-side="h">선수 교체 · 수비 위치</button><div id="homePitcher" class="pitcher"></div></aside></div></section>
-<section id="setup" class="page"><div class="card setup-controls"><label>리그<select id="leagueSelect"></select></label><label>원정팀<select id="awaySelect"></select></label><b>VS</b><label>홈팀<select id="homeSelect"></select></label><button class="primary" data-action="load">명단 불러오기</button><button data-action="leagueAdd">＋ 리그</button></div><div class="notice">8개 팀 · 팀당 임시 선수 30명 · 총 240명. 선수를 눌러 출전 명단에 넣고, ▲ ▼로 타순을 정하세요. 양 팀 각각 1~9명으로 연습 경기도 시작할 수 있습니다.</div><div class="setup-teams" id="entryPanels"></div><div class="setup-footer"><span>팀 원본 명단은 유지되며, 경기용 라인업을 따로 저장합니다.</span><button class="primary" data-action="start">라인업 확정 · 경기 시작 →</button></div></section>
-<section id="teams" class="page"><div class="toolbar"><button class="primary" data-action="teamAdd">＋ 팀 등록</button><button data-action="backup">전체 백업 내려받기</button><label class="button">백업 복원<input id="restore" type="file" accept="application/json" hidden></label></div><div class="manage"><aside class="card" id="teamList"></aside><article class="card" id="teamEditor"></article></div></section>
+<section id="setup" class="page"><div class="notice"><strong>안산 리그 경기 준비</strong> · <a href="https://www.unique-play.com/board/9538?disableComment=false&amp;leagueId=31" target="_blank" rel="noopener noreferrer">유니크플레이 대진 공지 열기</a> · <button type="button" data-page="teams">팀 · 선수 명단 등록</button></div><div class="card setup-controls"><label>리그<select id="leagueSelect"></select></label><label>원정팀<select id="awaySelect"></select></label><b>VS</b><label>홈팀<select id="homeSelect"></select></label><button class="primary" data-action="load">명단 불러오기</button><button data-action="leagueAdd">＋ 리그</button></div><div class="notice">8개 팀 · 팀당 임시 선수 30명 · 총 240명. 선수를 눌러 출전 명단에 넣고, ▲ ▼로 타순을 정하세요. 양 팀 각각 1~9명으로 연습 경기도 시작할 수 있습니다.</div><div class="setup-teams" id="entryPanels"></div><div class="setup-footer"><span>팀 원본 명단은 유지되며, 경기용 라인업을 따로 저장합니다.</span><button class="primary" data-action="start">라인업 확정 · 경기 시작 →</button></div></section>
+<section id="teams" class="page"><div class="toolbar"><button class="primary" data-action="teamAdd">＋ 팀 등록</button><button data-action="backup">전체 백업 내려받기</button><label class="button">백업 복원<input id="restore" type="file" accept="application/json" hidden></label></div><details class="card" id="leagueRosterImport" style="margin:0 0 16px"><summary><strong>유니크플레이 팀 · 선수 일괄 등록</strong></summary><p class="help">협회가 제공한 명단만 사용하세요. 엑셀 표를 복사해 붙여넣거나 CSV를 붙여넣을 수 있습니다. 미리보기 전에는 저장하지 않습니다.</p><div class="team-fields"><label>시즌 · 리그 구분<input id="upLeague" maxlength="80" placeholder="예: 2027 안산리그 토요 성곡"></label></div><label>명단 (팀명 · 선수명 · 등번호 · 포지션)<textarea id="upRoster" rows="6" maxlength="120000" placeholder="팀명,선수명,등번호,포지션" style="width:100%;box-sizing:border-box"></textarea></label><p class="help">선수명까지 비운 행은 팀만 추가합니다. 등번호와 포지션이 없으면 비워 두세요. 현재 경기·이전 경기·기존 선수는 덮어쓰지 않습니다.</p><div class="toolbar"><button id="upPreview" type="button">추가 내용 미리보기</button><button id="upApply" type="button" class="primary" disabled>명단 추가</button></div><p id="upMessage" role="status" aria-live="polite"></p></details><div class="manage"><aside class="card" id="teamList"></aside><article class="card" id="teamEditor"></article></div></section>
 <section id="history" class="page"><div id="historyList"></div></section>
-<footer class="photo-credit">빈 사진 칸은 인터넷 샘플입니다 · <a href="photo-credits.html" target="_blank">사진 출처</a></footer></main><div id="toast" role="status"></div><script src="demo-rosters.js?v=14"></script><script src="sample-photos.js?v=14"></script><script src="operator.js?v=27"></script></body></html>
+<footer class="photo-credit">빈 사진 칸은 인터넷 샘플입니다 · <a href="photo-credits.html" target="_blank">사진 출처</a></footer></main><div id="toast" role="status"></div><script src="demo-rosters.js?v=14"></script><script src="sample-photos.js?v=14"></script><script src="operator.js?v=27"></script><script id="up-import-script">
+(function(){
+'use strict';
+const get=id=>document.getElementById(id), norm=v=>String(v??'').normalize('NFKC').trim().replace(/\s+/g,' ');
+function parseRoster(src){
+ const out=[];let row=[],value='',quoted=false; const sep=src.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+ for(let i=0;i<src.length;i++){const c=src[i];
+  if(c==='"'){if(quoted&&src[i+1]==='"'){value+='"';i++}else if(quoted||!value){quoted=!quoted}else value+=c;}
+  else if(!quoted&&(c===sep||c==='\n'||c==='\r')){row.push(value);value='';if(c!==sep){out.push(row);row=[];if(c==='\r'&&src[i+1]==='\n')i++}}
+  else value+=c;
+ }
+ if(quoted)throw Error('닫히지 않은 인용부호가 있습니다.');
+ if(value||row.length){row.push(value);out.push(row)}
+ return out.map(r=>r.map(norm)).filter(r=>r.some(Boolean));
+}
+function planRoster(src,leagueName,currentTeams){
+ const league=norm(leagueName), rows=parseRoster(src), clean=JSON.parse(JSON.stringify(currentTeams));
+ if(!league||league.length>80)throw Error('시즌과 리그 구분을 입력하세요.');
+ if(rows[0]?.[0]==='팀명'&&rows[0]?.[1]==='선수명')rows.shift();
+ if(!rows.length||rows.length>2000)throw Error('명단은 1~2,000행을 입력하세요.');
+ let created=0, added=0, skipped=0, firstId=null;
+ for(let i=0;i<rows.length;i++){
+  const [club,name='',jersey='',position='']=rows[i];const n=i+1;
+  if(!club||rows[i].length>4||club.length>80||name.length>60||jersey.length>5||position.length>20||(!name&&(jersey||position))||(jersey&&!/^\d{1,3}$/.test(jersey)))throw Error(n+'번째 데이터 행: 팀명·선수명·등번호·포지션 순서를 확인하세요.');
+  const matches=clean.filter(t=>!t.sample&&norm(t.league)===league&&norm(t.name)===club);
+  if(matches.length>1)throw Error(n+'번째 데이터 행: 같은 리그에 같은 이름의 팀이 둘 이상 있습니다.');
+  let t=matches[0];
+  if(!t){t={id:'up-'+crypto.randomUUID(),name:club,league,players:[]};clean.push(t);created++}
+  firstId??=t.id;
+  if(!name)continue;
+  const same=t.players.filter(p=>norm(p[1])===name);
+  if(same.some(p=>norm(p[0])===jersey)||(!jersey&&same.length===1)){skipped++;continue}
+  if(same.length||jersey&&t.players.some(p=>norm(p[0])===jersey))throw Error(n+'번째 데이터 행: '+club+' 선수명 또는 등번호가 기존 명단과 겹칩니다. 먼저 확인해 주세요.');
+  t.players.push([jersey,name,position,'']);added++;
+ }
+ return {league,list:clean,created,added,skipped,firstId};
+}
+const f=get('upRoster'),l=get('upLeague'),m=get('upMessage'),a=get('upApply');
+let preview=null;
+function ready(){preview=null;a.disabled=true;m.textContent='';}
+f.addEventListener('input',ready);l.addEventListener('input',ready);
+get('upPreview').onclick=()=>{ready();try{const p=planRoster(f.value,l.value,teams);preview={dataset:JSON.stringify(teams),p};a.disabled=!p.created&&!p.added;m.textContent='새 팀 '+p.created+'개 · 새 선수 '+p.added+'명 · 중복 건너뜀 '+p.skipped+'명'+(a.disabled?' · 추가할 내용이 없습니다.':' · 검토 후 명단 추가를 누르세요.');}catch(e){m.textContent=e.message}};
+a.onclick=()=>{if(!preview||preview.dataset!==JSON.stringify(teams)){ready();m.textContent='팀 데이터가 바뀌었습니다. 다시 미리보세요.';return}
+ const {p}=preview,nextLeagues=Array.from(new Set([...leagues,...p.list.map(t=>t.league)])), keys=['ansan-teams-v4','ansan-leagues-v4'], old=keys.map(k=>localStorage.getItem(k));
+ try{localStorage.setItem(keys[0],JSON.stringify(p.list));localStorage.setItem(keys[1],JSON.stringify(nextLeagues));}
+ catch(e){keys.forEach((k,i)=>{try{if(old[i]===null)localStorage.removeItem(k);else localStorage.setItem(k,old[i])}catch{}});m.textContent='저장하지 못했습니다. 브라우저 저장 공간을 확인하세요.';return}
+ teams=p.list;leagues=nextLeagues;editId=p.firstId;f.value='';preview=null;a.disabled=true;renderTeams();m.textContent='팀 '+p.created+'개와 선수 '+p.added+'명을 이 브라우저에 추가했습니다. 경기 기록은 변경하지 않았습니다.';
+};
+})();
+</script></body></html>
