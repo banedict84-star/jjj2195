@@ -249,6 +249,22 @@ body:has(#record.active) .operator-rail+main{padding-top:12px}
 #record .lineup .card-head .record-team-logo .team-logo{width:35px;height:35px;flex-basis:35px}
 #record .lineup .card-head .tag{font-size:8px;padding:2px 4px}
 }
+</style><style id="record-per-player-actions">
+#record .record-lineup-slot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:3px;min-width:0}
+#record .record-lineup-slot .lineup-row{min-width:0}
+#record .record-row-tools{display:flex;align-items:center;gap:3px}
+#record .record-order-arrows{display:grid;gap:2px}
+#record .record-order-arrows button{padding:0;width:21px;min-height:15px;line-height:1;font-size:9px;border-radius:4px;background:#f2f6f9;color:#29455d}
+#record .record-order-arrows button:not(:disabled):hover{background:#dfeaf3}
+#record .record-row-sub{min-height:28px;padding:2px 5px;color:#204560;font-size:11px;white-space:nowrap;border-radius:5px;background:#edf3f7}
+#record .record-lineup-slot:has(.lineup-row.current) .record-row-sub{border-color:#9fb9ce}
+@media(max-width:600px){
+#record .record-row-tools{gap:2px}
+#record .record-order-arrows button{width:17px}
+#record .record-row-sub{font-size:10px;padding-inline:3px}
+#record .record-lineup-slot .lineup-row{grid-template-columns:12px 22px minmax(0,1fr) 18px}
+#record .record-lineup-slot .lineup-row strong{font-size:14px}
+}
 </style></head><body>
 <header class="operator-rail"><a class="brand" href="index.html"><img id="headerLogo" hidden alt="협회 로고"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 9 9-9 11-9-11 9-9Z"/><path d="M8 11h8M12 7v8"/></svg><div>안산시 야구소프트볼협회<small>ANSAN BASEBALL · SOFTBALL</small></div></a><button type="button" id="operatorNavToggle" class="rail-toggle" aria-controls="operatorNavPanel" aria-expanded="false">메뉴</button><button id="operatorNavBackdrop" class="rail-backdrop" type="button" tabindex="-1" aria-label="메뉴 닫기"></button><div id="operatorNavPanel" class="rail-panel"><div class="rail-caption">경기 운영</div><nav aria-label="기록원 주 메뉴"><button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>대시보드</span></button><button data-page="record"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5h16v14zM8 10h8M8 14h5"/></svg><span>기록 입력</span></button><button data-page="setup"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 11h16"/></svg><span>경기 준비</span></button><button data-page="teams"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM21 20v-2a4 4 0 0 0-3-4"/></svg><span>팀 · 선수 관리</span></button><button data-page="history"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span>경기 기록</span></button></nav><a class="primary link" href="display.html?v=18" target="ansan-display">전광판 열기 ↗</a></div></header>
 <main><div class="page-heading"><div><small>ANSAN GAME CENTER</small><h1 id="pageTitle">기록원 대시보드</h1></div><div class="save-state" id="saveState">이 브라우저에 자동 저장</div></div>
@@ -257,12 +273,12 @@ body:has(#record.active) .operator-rail+main{padding-top:12px}
 <article class="card dashboard-current"><div class="card-head"><h2>현재 경기</h2></div><div id="dashboardMatch"></div></article>
 <div hidden id="dashboardMetrics"></div><div hidden id="dashboardHistory"></div><div hidden id="dashboardTeams"></div>
 </section><section id="record" class="page"><div class="matchbar"><span id="matchLeague"></span><b id="matchStatus"></b><span class="record-key-help">단축키 <kbd>B</kbd> 볼 · <kbd>S</kbd> 스트라이크 · <kbd>O</kbd> 아웃 · <kbd>F</kbd> 파울</span><div><button data-action="undo">↶ 직전 조작 취소</button><button data-action="finish">경기 종료 · 저장</button></div></div>
-<div class="desk"><aside class="card lineup"><div class="card-head"><span class="tag away">AWAY</span><span id="awayTeamLogo" class="record-team-logo"></span><h2 id="awayName"></h2></div><div id="awayLineup"></div><button data-action="substitute" data-side="a">선수 교체 · 수비 위치</button><div id="awayPitcher" class="pitcher"></div></aside>
+<div class="desk"><aside class="card lineup"><div class="card-head"><span class="tag away">AWAY</span><span id="awayTeamLogo" class="record-team-logo"></span><h2 id="awayName"></h2></div><div id="awayLineup"></div><div id="awayPitcher" class="pitcher"></div></aside>
 <div class="center"><div class="scorewrap" id="scoreTable"></div><article class="card batter-card"><div id="batterPhoto" class="portrait"></div><div class="batter-info"><small>현재 타자</small><h2 id="batterName"></h2><p id="batterMeta"></p><span class="event" id="eventLabel"></span></div><div class="inning-control"><small>경기 진행</small><strong id="inningLabel"></strong><div><button data-action="inning" data-value="-1" aria-label="이닝 감소">−</button><button data-action="inning" data-value="1" aria-label="이닝 증가">＋</button></div><button data-action="side">공수 교대 ⇄</button></div></article>
 <div class="state-grid"><article class="card count-card"><div class="card-head"><h2>볼 · 스트라이크 · 아웃</h2><button class="text-btn" data-action="clearCount">B/S 초기화</button></div><div id="countRows"></div></article><article class="card runner-card"><div class="card-head"><h2>주자</h2><button class="text-btn" data-action="clearBases">비우기</button></div><div class="diamond"><div class="diamond-line"></div><button data-action="base" data-value="1" id="base2">2루</button><button data-action="base" data-value="2" id="base3">3루</button><button data-action="base" data-value="0" id="base1">1루</button><span>HOME</span></div></article></div>
 <article class="card hit-card"><div class="card-head"><h2>타격 결과</h2><div class="record-result-lights" role="group" aria-label="타격 판정 표시"><span data-verdict="H" title="H 안타" aria-label="H 안타">H</span><span data-verdict="E" title="E 실책" aria-label="E 실책">E</span><span data-verdict="FC" title="FC 야수선택" aria-label="FC 야수선택">FC</span></div><button class="text-btn" data-action="next">다음 타자 →</button></div><div class="result-buttons"><button data-action="hit" data-value="1" class="hit">안타<small>1B</small></button><button data-action="hit" data-value="2" class="hit">2루타<small>2B</small></button><button data-action="hit" data-value="3" class="hit">3루타<small>3B</small></button><button data-action="homer" class="homer">홈런<small>HOME RUN</small></button><button data-action="walk">볼넷<small>BB</small></button><button data-action="hbp">사구<small>HBP</small></button><button data-action="strikeout">삼진<small>K</small></button><button data-action="out">타자 아웃<small>OUT</small></button><button data-action="foul">파울<small>FOUL</small></button><button data-action="error">실책 출루<small>E</small></button><button data-action="fc">야수 선택<small>FC</small></button><button data-action="runnerOut">주자 아웃<small>OUT</small></button></div></article>
 <div class="record-dock"><article class="card pitch-card"><div id="pitchTotals" class="pitch-totals"></div></article><article class="card bottom-tools"><label>투구 속도 <input id="speed" type="number" min="0" max="200"> km/h</label><div><button data-action="blank" id="blankButton">화면 끄기</button><button data-action="normal">기본 화면</button></div></article><div id="recentLog" hidden></div></div></div>
-<aside class="card lineup"><div class="card-head"><span class="tag home">HOME</span><span id="homeTeamLogo" class="record-team-logo"></span><h2 id="homeName"></h2></div><div id="homeLineup"></div><button data-action="substitute" data-side="h">선수 교체 · 수비 위치</button><div id="homePitcher" class="pitcher"></div></aside></div></section>
+<aside class="card lineup"><div class="card-head"><span class="tag home">HOME</span><span id="homeTeamLogo" class="record-team-logo"></span><h2 id="homeName"></h2></div><div id="homeLineup"></div><div id="homePitcher" class="pitcher"></div></aside></div></section>
 <section id="setup" class="page"><div class="notice"><strong>안산 리그 경기 준비</strong> · <a href="https://www.unique-play.com/board/9538?disableComment=false&amp;leagueId=31" target="_blank" rel="noopener noreferrer">유니크플레이 대진 공지 열기</a> · <button type="button" data-page="teams">팀 · 선수 명단 등록</button></div><div class="card setup-controls"><label>리그<select id="leagueSelect"></select></label><label>원정팀<select id="awaySelect"></select></label><b>VS</b><label>홈팀<select id="homeSelect"></select></label><button class="primary" data-action="load">명단 불러오기</button><button data-action="leagueAdd">＋ 리그</button></div><div class="notice">팀 · 선수 관리에서 확인된 명단을 먼저 등록하세요. 선수를 눌러 출전 명단에 넣고, ▲ ▼로 타순을 정하세요. 양 팀 각각 1~9명으로 연습 경기도 시작할 수 있습니다.</div><div class="setup-teams" id="entryPanels"></div><div class="setup-footer"><span>팀 원본 명단은 유지되며, 경기용 라인업을 따로 저장합니다.</span><button class="primary" data-action="start">라인업 확정 · 경기 시작 →</button></div></section>
 <section id="teams" class="page"><div class="toolbar"><button class="primary" data-action="teamAdd">＋ 팀 등록</button><button data-action="backup">전체 백업 내려받기</button><label class="button">백업 복원<input id="restore" type="file" accept="application/json" hidden></label></div><details class="card" id="leagueRosterImport" style="margin:0 0 16px"><summary><strong>유니크플레이 팀 · 선수 일괄 등록</strong></summary><p class="help">협회가 제공한 명단만 사용하세요. 엑셀 표를 복사해 붙여넣거나 CSV를 붙여넣을 수 있습니다. 미리보기 전에는 저장하지 않습니다.</p><div class="team-fields"><label>시즌 · 리그 구분<input id="upLeague" maxlength="80" placeholder="예: 2027 안산리그 토요 성곡"></label></div><label>명단 (팀명 · 선수명 · 등번호 · 포지션 · 선택 정보)<textarea id="upRoster" rows="6" maxlength="120000" placeholder="팀명,선수명,등번호,포지션,경기수,등급,출신학교,가입일,생년월일" style="width:100%;box-sizing:border-box"></textarea></label><p class="help">선수명까지 비운 행은 팀만 추가합니다. 등번호와 포지션이 없으면 비워 두세요. 뒤에 경기수·등급·출신학교·가입일·생년월일을 순서대로 붙일 수 있습니다. 현재 경기·이전 경기·기존 선수는 덮어쓰지 않습니다.</p><div class="toolbar"><button id="upPreview" type="button">추가 내용 미리보기</button><button id="upApply" type="button" class="primary" disabled>명단 추가</button></div><button type="button" id="upReplaceSeed">확인된 팀으로 기존 테스트 항목 교체</button><p id="upMessage" role="status" aria-live="polite"></p></details><div class="manage"><aside class="card" id="teamList"></aside><article class="card" id="teamEditor"></article></div></section>
 <section id="history" class="page"><div id="historyList"></div></section>
@@ -426,9 +442,46 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
     const badge=teamLogo({name,logo:club?.logo});
     if(host.innerHTML!==badge)host.innerHTML=badge;
   }
+  function swapBattingSlots(players,turn,index,to){
+    [players[index],players[to]]=[players[to],players[index]];
+    return turn===index?to:turn===to?index:turn;
+  }
+  function buildRowTools(side,key){
+    if(!game)return;
+    const host=document.getElementById(key+'Lineup');
+    const rows=Array.from(host.querySelectorAll(':scope > .lineup-row'));
+    rows.forEach((row,index)=>{
+      const shell=document.createElement('div');shell.className='record-lineup-slot';
+      const tools=document.createElement('div');tools.className='record-row-tools';
+      const arrows=document.createElement('div');arrows.className='record-order-arrows';
+      function add(parent,label,name,run,locked){
+        const button=document.createElement('button');
+        button.type='button';button.textContent=label;button.title=name;button.setAttribute('aria-label',name);
+        button.disabled=Boolean(locked||game.finished);
+        button.addEventListener('click',run);parent.append(button);return button;
+      }
+      function move(step){
+        const list=line(side),to=index+step;
+        if(!game||game.finished||!list[index]||!list[to])return;
+        const label=game.teamNames[side]+' '+list[index][1]+' 타순 '+(index+1)+'번 → '+(to+1)+'번';
+        act(label,()=>{game.turns[side]=swapBattingSlots(list,game.turns[side],index,to);});
+        host.querySelectorAll('.record-lineup-slot')[to]?.querySelector(step<0?'.record-up:not(:disabled)':'.record-down:not(:disabled)')?.focus({preventScroll:true});
+      }
+      add(arrows,'▲',(index+1)+'번 타순 위로',()=>move(-1),index===0).className='record-up';
+      add(arrows,'▼',(index+1)+'번 타순 아래로',()=>move(1),index===rows.length-1).className='record-down';
+      tools.append(arrows);
+      add(tools,'교체',(index+1)+'번 '+(line(side)[index]?.[1]||'선수')+' 교체',()=>{
+        showSubstitution(side);
+        const slot=document.querySelector('#substitutionDialog[open] #subSlot');
+        if(slot){slot.value=String(index);slot.dispatchEvent(new Event('change',{bubbles:true}));}
+      }).className='record-row-sub';
+      row.replaceWith(shell);shell.append(row,tools);
+    });
+  }
   renderRecord=function(){
     render();
     renderTeamBadge('a','away');renderTeamBadge('h','home');
+    buildRowTools('a','away');buildRowTools('h','home');
     const league=document.getElementById('matchLeague'), status=document.getElementById('matchStatus');
     league.hidden=league.textContent.trim()==='첨부 팀 구성 · 테스트 리그';
     status.hidden=status.textContent.trim()==='기록 중';
