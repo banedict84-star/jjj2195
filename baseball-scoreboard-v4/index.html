@@ -955,13 +955,13 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
       const selector=panel.querySelector('select[data-pitcher]');
       const pitcher=game?.rosters?.[side]?.[game.pitchers?.[side]];
       if(!selector||!pitcher)continue;
-      selector.setAttribute('aria-label',(game.teamNames[side]||'')+' 현재 투수 변경');
+      selector.setAttribute('aria-label',(game.teamNames[side]||'')+' 현재 투수 교체');
       const row=document.createElement('div');
       row.className='record-pitcher-row';
       const visual=document.createElement('div');
       visual.className='record-pitcher-name';
       visual.setAttribute('aria-hidden','true');
-      visual.innerHTML='<span>'+(pitcher[0]==null||pitcher[0]===''?'':'#'+esc(pitcher[0]))+'</span><strong>'+esc(pitcher[1])+'</strong><span class="pitcher-change">변경 ▾</span>';
+      visual.innerHTML='<span>'+(pitcher[0]==null||pitcher[0]===''?'':'#'+esc(pitcher[0]))+'</span><strong>'+esc(pitcher[1])+'</strong><span class="pitcher-change">교체 ▾</span>';
       selector.before(row);row.append(visual,selector);
     }
     const league=document.getElementById('matchLeague'), status=document.getElementById('matchStatus');
