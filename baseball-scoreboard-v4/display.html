@@ -70,4 +70,43 @@ table{width:100%;height:130px;border-collapse:collapse;text-align:center;table-l
 #hr-stage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050914;pointer-events:none}
 #hr-stage[hidden]{display:none}
 #hr-demo-wrap{position:fixed;z-index:5;inset:auto 24px 22px auto;display:flex;flex-wrap:wrap;gap:8px}#hr-demo-wrap button{border:1px solid #9bb8de;border-radius:999px;background:#172940;color:#fff;padding:11px 19px;font:700 15px 'Malgun Gothic',sans-serif;cursor:pointer}
-</style></head><body><svg id="displayViewport" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" preserveAspectRatio="xMinYMin meet" role="img" aria-label="야구 전광판"><foreignObject x="0" y="0" width="1120" height="624"><div xmlns="http://www.w3.org/1999/xhtml" id="board"></div><video xmlns="http://www.w3.org/1999/xhtml" id="hr-stage" hidden playsinline preload="auto" src="assets/ansan-hami-420.mp4" aria-label="함이 홈런 축하 영상"></video></foreignObject></svg><script src="sample-photos.js?v=18"></script><script>function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p[3])?p[3]:'';return {src,sample:false};}</script><script src="team-mascots.js?v=1"></script><script src="display.js?v=hami-1"></script></body></html>
+</style><style id="unified-live-stage-48">
+#board .united-stage{display:grid;grid-template-rows:57px minmax(0,1fr) 56px;align-items:stretch;gap:0;padding:0 13px 5px;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 9% 73%,#5c1735a6,transparent 44%),radial-gradient(ellipse at 94% 70%,#0b57a3b0,transparent 46%),linear-gradient(170deg,#0d1d35,#081321 76%);border:1px solid #405773;box-shadow:inset 0 1px 0 #7089a533}
+#board .united-stage:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.29;background:repeating-linear-gradient(155deg,transparent 0 77px,#7895b220 78px,transparent 79px 115px);pointer-events:none}
+.stage-top{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap}
+.stage-top b{border:1px solid #fff2a2;background:linear-gradient(180deg,#ffe66b,#ffcc2b);color:#131c2a;font-size:28px;letter-spacing:-.04em;padding:1px 17px 3px;border-radius:99px}
+.stage-top span{color:#d6e3f1;font-size:17px;font-weight:800;letter-spacing:.03em}
+.stage-main{display:grid;grid-template-columns:minmax(0,1fr) 139px minmax(0,1fr);min-height:0;gap:7px}
+.stage-player{display:grid;grid-template-rows:minmax(0,1fr) 42px 66px;min-width:0;min-height:0;--accent:#ffc0c8;--name-start:#b42342;--name-end:#70152d}
+.stage-player[data-team=h]{--accent:#a8d9ff;--name-start:#1671c5;--name-end:#104577}
+.stage-portrait{min-height:0;display:grid;place-items:center;overflow:hidden;position:relative;color:#d4ddeb;font-size:48px}
+.stage-portrait img{width:100%;height:100%;min-height:0;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 4px 12px #0009);mask-image:linear-gradient(#000 0 93%,transparent)}
+.stage-name{display:flex;min-width:0;justify-content:center;align-items:center;gap:6px;padding:0 8px;border-radius:88px;background:linear-gradient(170deg,var(--name-start),var(--name-end));border:1px solid color-mix(in srgb,var(--accent),transparent 66%);color:#fff;white-space:nowrap;box-shadow:inset 0 1px 0 #ffffff1f,0 3px 9px #0004}
+.stage-name small{color:var(--accent);font-size:14px;font-weight:850;flex:none}
+.stage-name strong{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:25px;letter-spacing:-.04em}
+.stage-name b{color:#ffe681;flex:none;font-size:15px}
+.stage-detail{display:grid;align-content:center;gap:2px;font-weight:750;text-align:center;line-height:1.1;color:#cbd9eb;font-size:13px}
+.stage-pitch-tally{display:flex;align-items:baseline;white-space:nowrap;justify-content:center;gap:12px}
+.stage-pitch-tally b{font-size:23px;color:#ffd952}
+.stage-pitch-breakdown{font-size:13px;letter-spacing:.10em;color:#b1c5dd}
+.stage-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 5px}
+.stage-stats span{display:flex;align-items:baseline;justify-content:space-between;gap:2px;min-width:0;white-space:nowrap;font-size:12px;padding:1px 3px;border-bottom:1px solid #a6c4e930}
+.stage-stats b{font-size:16px;color:#f1f6fd}
+.stage-state{min-height:0;align-self:center;display:grid;justify-items:center;gap:16px;padding-bottom:38px}
+.stage-bases{width:84px;height:84px;position:relative}
+.stage-bases:before{content:"";width:52px;height:52px;left:15px;top:15px;position:absolute;transform:rotate(45deg);border:1.5px solid #63809d;background:#152b4270}
+.stage-bases i{width:20px;height:20px;position:absolute;border:2px solid #c3d7eb;background:#162f4a;transform:translate(-50%,-50%) rotate(45deg)}
+.stage-bases .base-1{left:88%;top:50%}.stage-bases .base-2{left:50%;top:11%}.stage-bases .base-3{left:12%;top:50%}.stage-bases .base-plate{left:50%;top:88%;width:15px;height:15px}
+.stage-bases i.occupied{background:#ffda32;border-color:#ffe481;box-shadow:0 0 12px #f8d04988}
+.stage-counts{display:grid;gap:6px}
+.stage-counts>div{display:grid;grid-template-columns:24px 90px;gap:4px;align-items:center;line-height:26px}
+.stage-counts b{font-size:23px;font-weight:900;color:#f2f7fc}
+.stage-counts div>span{display:flex;align-items:center;gap:5px}
+#board .stage-counts .dot{width:22px;height:22px;margin:0;flex:none}
+.stage-result{display:flex;justify-content:center;align-items:center;align-content:center;gap:5px 7px;flex-wrap:wrap;overflow:hidden}
+.stage-result span{white-space:nowrap;background:#10243a;border:1px solid #486078;border-radius:88px;padding:3px 8px;color:#c8d9ea;font-size:13px;font-weight:800}
+.stage-result b{font-size:16px;margin-right:2px}
+.stage-result span.active{background:#ffda32;border-color:#fff29a;color:#162235;box-shadow:0 0 12px #ffda324d}
+.stage-result span.stage-event{background:transparent;border:0;color:#f9e398;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#board .line .row>span:last-child{font-size:18px}
+</style></head><body><svg id="displayViewport" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" preserveAspectRatio="xMinYMin meet" role="img" aria-label="야구 전광판"><foreignObject x="0" y="0" width="1120" height="624"><div xmlns="http://www.w3.org/1999/xhtml" id="board"></div><video xmlns="http://www.w3.org/1999/xhtml" id="hr-stage" hidden playsinline preload="auto" src="assets/ansan-hami-420.mp4" aria-label="함이 홈런 축하 영상"></video></foreignObject></svg><script src="sample-photos.js?v=18"></script><script>function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p[3])?p[3]:'';return {src,sample:false};}</script><script src="team-mascots.js?v=1"></script><script src="display.js?v=unified-stage-48"></script></body></html>
