@@ -53,6 +53,19 @@ table{width:100%;height:130px;border-collapse:collapse;text-align:center;table-l
 #board .hero .result-light{padding:4px;background:#1a324a;color:#e0ebf5;border-radius:5px;font-size:19px}
 #board .hero .result-light.lit{background:#f1ce86;color:#142436}
 #board .hero .result-light.lit i{background:#17364f;border-color:#17364f;box-shadow:none}
+</style><style id="scoreboard-primary-lineup-47">
+#board .line .row{grid-template-columns:34px minmax(0,1fr) 34px;text-align:center;column-gap:3px;padding-inline:6px}
+#board .line .row>span{display:block;text-align:center;min-width:0;font-variant-numeric:tabular-nums}
+#board .line .row>span:first-child,#board .line .row>span:last-child{font-size:23px;font-weight:800;color:#e6effa}
+#board .line .row.on{background:#ffda32;color:#15202a;box-shadow:inset 4px 0 #fff3a6}
+#board .line .row.on>span{color:#15202a}
+#board td.away,#board .main>.line:first-child>h2,#board .hero .batter-name{background:#af1932;color:#fff}
+#board td.home,#board .main>.line:last-child>h2,#board .hero.home-attack .batter-name,#board .home-attack .batter-name{background:#1256a4;color:#fff}
+#board td.away{box-shadow:inset 4px 0 #ff6479}
+#board td.home{box-shadow:inset 4px 0 #63b2ff}
+#board .hero .batter-name{border-radius:999px;margin:4px 9px;padding:4px 12px;min-width:0;text-align:center}
+#board .hero .batter-name small{color:#ffda32}
+#board .hero .batter-name strong{min-width:0;overflow:hidden;text-overflow:ellipsis}
 </style><style id="home-run-hami-155">
 #hr-stage{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#050914;pointer-events:none}
 #hr-stage[hidden]{display:none}
