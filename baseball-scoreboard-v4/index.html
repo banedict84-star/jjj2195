@@ -394,7 +394,13 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
     if(!dialog?.open)return;
     const picker=dialog.querySelector('#subPlayer');
     const roster=game.rosters[side], starters=line(side);
-    const bench=roster.map((p,i)=>({p,i})).filter(({p})=>!starters.some(q=>samePlayer(q,p)));
+    const collator=new Intl.Collator('ko',{numeric:true});
+    const ordered=roster.map((p,i)=>({p,i})).sort((a,b)=>collator.compare(String(a.p[1]??'').trim().normalize('NFC'),String(b.p[1]??'').trim().normalize('NFC'))||collator.compare(String(a.p[0]??''),String(b.p[0]??''))||a.i-b.i);
+    const selected=picker.value;
+    const options=new Map(Array.from(picker.options,o=>[o.value,o]));
+    picker.replaceChildren(...ordered.map(({i})=>options.get(String(i))).filter(Boolean));
+    picker.value=selected;
+    const bench=ordered.filter(({p})=>!starters.some(q=>samePlayer(q,p)));
     const block=document.createElement('section');
     block.className='sub-bench';block.setAttribute('aria-label','그 외 등록 선수');
     block.innerHTML='<h3>그 외 등록 선수 <span>'+bench.length+'명</span></h3>'+(bench.length?'<div class="sub-bench-list">'+bench.map(({p,i})=>'<button type="button" data-bench-index="'+i+'" aria-pressed="false"><span>'+(p[0]!==''&&p[0]!=null?'#'+esc(p[0]):'—')+'</span><b>'+esc(p[1])+'</b></button>').join('')+'</div>':'<p>현재 타순 외에 등록된 선수가 없습니다.</p>');
