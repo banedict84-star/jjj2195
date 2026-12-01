@@ -201,6 +201,28 @@ body:has(#record.active) .operator-rail+main{padding-top:12px}
 #record .record-result-lights span[data-lit]{background:#f3d590;color:#243345;border-color:#b39553}
 #record .hit-card .card-head .text-btn{margin-left:2px}
 @media(max-width:360px){#record .record-result-lights{gap:2px}#record .record-result-lights span{min-width:22px}}
+</style><style id="record-filled-desk">
+#record .count-card .card-head h2{font-size:clamp(15px,1.13vw,20px)}
+#record .count-card .crow>b{font-weight:800;font-size:19px;width:22px}
+#record .count-card .crow strong{font-size:16px;color:#345975;width:15px;text-align:center}
+#record .count-card .crow .dot{width:19px;height:19px}
+#record .count-card .crow button{min-height:32px;min-width:32px;font-size:18px}
+#record .lineup-row strong{font-size:clamp(17px,1.32vw,23px)}
+@media(min-width:1000px){
+#record .count-card .crow{gap:clamp(4px,.5vw,8px);padding-block:3px}
+#record .count-card .crow .dot{width:clamp(17px,1.45vw,25px);height:clamp(17px,1.45vw,25px)}
+#record .count-card .crow button{min-height:clamp(30px,2.45vw,42px);min-width:clamp(30px,2.45vw,42px)}
+#record .count-card .crow>b{font-size:clamp(17px,1.42vw,24px)}
+#record .count-card .crow strong{font-size:clamp(15px,1.15vw,20px)}
+#record .lineup-row>span:first-child,#record .lineup-row>b,#record .lineup-row>small{font-size:12px;color:#536c83}
+}
+@media(min-width:1000px) and (min-height:735px){
+#record .desk:has(.lineup-row){min-block-size:max(0px,calc(100dvh - var(--record-desk-top,185px) - 14px));align-items:stretch}
+#record .desk .center{align-content:start}
+#record .lineup:has(.lineup-row){display:flex;flex-direction:column}
+#record :is(#awayLineup,#homeLineup):has(.lineup-row){display:grid;grid-auto-rows:minmax(32px,1fr);flex:1;align-content:stretch}
+#record .lineup .lineup-row{min-height:0;height:100%}
+}
 </style></head><body>
 <header class="operator-rail"><a class="brand" href="index.html"><img id="headerLogo" hidden alt="협회 로고"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 9 9-9 11-9-11 9-9Z"/><path d="M8 11h8M12 7v8"/></svg><div>안산시 야구소프트볼협회<small>ANSAN BASEBALL · SOFTBALL</small></div></a><button type="button" id="operatorNavToggle" class="rail-toggle" aria-controls="operatorNavPanel" aria-expanded="false">메뉴</button><button id="operatorNavBackdrop" class="rail-backdrop" type="button" tabindex="-1" aria-label="메뉴 닫기"></button><div id="operatorNavPanel" class="rail-panel"><div class="rail-caption">경기 운영</div><nav aria-label="기록원 주 메뉴"><button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>대시보드</span></button><button data-page="record"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5h16v14zM8 10h8M8 14h5"/></svg><span>기록 입력</span></button><button data-page="setup"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 11h16"/></svg><span>경기 준비</span></button><button data-page="teams"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM21 20v-2a4 4 0 0 0-3-4"/></svg><span>팀 · 선수 관리</span></button><button data-page="history"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span>경기 기록</span></button></nav><a class="primary link" href="display.html?v=18" target="ansan-display">전광판 열기 ↗</a></div></header>
 <main><div class="page-heading"><div><small>ANSAN GAME CENTER</small><h1 id="pageTitle">기록원 대시보드</h1></div><div class="save-state" id="saveState">이 브라우저에 자동 저장</div></div>
@@ -390,5 +412,20 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
    if(!button||button.disabled)return;
    e.preventDefault();button.click();
  });
+})();
+</script><script id="record-fit-desk-height">
+(function(){
+  const record=document.getElementById('record'),desk=record.querySelector('.desk');
+  function fitDesk(){
+    if(!record.classList.contains('active'))return;
+    const top=Math.max(0,Math.ceil(desk.getBoundingClientRect().top+window.scrollY));
+    const value=top+'px';
+    if(desk.style.getPropertyValue('--record-desk-top')!==value)desk.style.setProperty('--record-desk-top',value);
+  }
+  const sizes=new ResizeObserver(fitDesk);
+  for(const panel of [document.querySelector('.page-heading'),record.querySelector('.matchbar'),document.getElementById('scoreTable')])if(panel)sizes.observe(panel);
+  new MutationObserver(fitDesk).observe(record,{attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',fitDesk);
+  fitDesk();
 })();
 </script></body></html>
