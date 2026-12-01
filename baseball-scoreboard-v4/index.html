@@ -149,6 +149,35 @@ body:has(#dashboard.active) main .page-heading>div>small,body:has(#dashboard.act
 #record .record-roster-extra li span{white-space:nowrap;color:#506477;font-variant-numeric:tabular-nums}
 #record .record-roster-extra li b{min-width:0;overflow-wrap:anywhere;font-weight:650}
 @media(max-width:480px){#record .record-roster-extra ul{grid-template-columns:minmax(0,1fr)}}
+</style><style id="record-fit-100">
+#record .matchbar [hidden]{display:none!important}
+#record .matchbar>div{margin-left:auto}
+@media(min-width:1120px) and (min-height:785px){
+#record{--room:clamp(0px,calc((100dvh - 785px)*.038),9px);--inner:calc(9px + var(--room))}
+body:has(#record.active) .operator-rail+main{padding-top:12px}
+#record .desk,#record .center,#record .state-grid{gap:calc(7px + var(--room)*.38)}
+#record .card{padding:var(--inner)}
+#record .card-head{margin-bottom:calc(4px + var(--room)*.3)}
+#record .card-head h2{font-size:15px}
+#record #scoreTable table{table-layout:fixed}
+#record #scoreTable th:first-child,#record #scoreTable td:first-child{width:15%;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#record #scoreTable th:nth-last-child(4){width:7%}
+#record #scoreTable td{height:calc(28px + var(--room)*.35)}
+#record .batter-card .portrait{width:calc(48px + var(--room)*2.1);height:calc(56px + var(--room)*2.1)}
+#record .batter-info h2{font-size:calc(18px + var(--room)*.6)}
+#record .inning-control strong{font-size:calc(17px + var(--room)*.45)}
+#record .lineup-row{min-height:calc(26px + var(--room)*.70)}
+#record .lineup-row strong{font-size:calc(13px + var(--room)*.28)}
+#record .record-roster-extra{margin-top:calc(6px + var(--room)*.53)}
+#record .record-roster-extra li{min-height:calc(16px + var(--room)*.72);font-size:calc(11px + var(--room)*.24)}
+#record .crow{padding-block:calc(1px + var(--room)*.3)}
+#record .crow .dot{width:calc(13px + var(--room)*.7);height:calc(13px + var(--room)*.7)}
+#record .crow button{min-height:calc(25px + var(--room)*.9);min-width:calc(27px + var(--room)*1.13)}
+#record .result-buttons button{min-height:calc(40px + var(--room)*1.9);font-size:calc(13px + var(--room)*.39)}
+#record .result-buttons{gap:calc(4px + var(--room)*.28)}
+#record .pitch-card,#record .bottom-tools{padding:calc(4px + var(--room)*.39) var(--inner)}
+#record .pitch-totals button,#record .bottom-tools button{min-height:calc(26px + var(--room)*.65)}
+}
 </style></head><body>
 <header class="operator-rail"><a class="brand" href="index.html"><img id="headerLogo" hidden alt="협회 로고"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 2 9 9-9 11-9-11 9-9Z"/><path d="M8 11h8M12 7v8"/></svg><div>안산시 야구소프트볼협회<small>ANSAN BASEBALL · SOFTBALL</small></div></a><button type="button" id="operatorNavToggle" class="rail-toggle" aria-controls="operatorNavPanel" aria-expanded="false">메뉴</button><button id="operatorNavBackdrop" class="rail-backdrop" type="button" tabindex="-1" aria-label="메뉴 닫기"></button><div id="operatorNavPanel" class="rail-panel"><div class="rail-caption">경기 운영</div><nav aria-label="기록원 주 메뉴"><button data-page="dashboard" class="active"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><span>대시보드</span></button><button data-page="record"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5h16v14zM8 10h8M8 14h5"/></svg><span>기록 입력</span></button><button data-page="setup"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM8 3v6M16 3v6M4 11h16"/></svg><span>경기 준비</span></button><button data-page="teams"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM21 20v-2a4 4 0 0 0-3-4"/></svg><span>팀 · 선수 관리</span></button><button data-page="history"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v15H4zM8 9h8M8 13h8M8 17h5"/></svg><span>경기 기록</span></button></nav><a class="primary link" href="display.html?v=18" target="ansan-display">전광판 열기 ↗</a></div></header>
 <main><div class="page-heading"><div><small>ANSAN GAME CENTER</small><h1 id="pageTitle">기록원 대시보드</h1></div><div class="save-state" id="saveState">이 브라우저에 자동 저장</div></div>
@@ -300,7 +329,14 @@ function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png
     host.hidden=!rest.length;
     host.innerHTML=rest.length?'<h3>그 외 등록 선수 <span>'+rest.length+'명</span></h3><ul>'+rest.map(p=>'<li><span>'+(p[0]!==''&&p[0]!=null?'#'+esc(p[0]):'—')+'</span><b>'+esc(p[1])+'</b></li>').join('')+'</ul>':'';
   }
-  renderRecord=function(){render();fillRoster('a','away');fillRoster('h','home');};
+  renderRecord=function(){
+    render();
+    const league=document.getElementById('matchLeague'), status=document.getElementById('matchStatus');
+    league.hidden=league.textContent.trim()==='첨부 팀 구성 · 테스트 리그';
+    status.hidden=status.textContent.trim()==='기록 중';
+    fillRoster('a','away');fillRoster('h','home');
+  };
+  if(!game){const league=document.getElementById('matchLeague'),status=document.getElementById('matchStatus');league.hidden=false;status.hidden=false;}
   if(game)renderRecord();
 })();
 </script></body></html>
