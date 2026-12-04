@@ -175,4 +175,54 @@ table{width:100%;height:130px;border-collapse:collapse;text-align:center;table-l
 .stage-state>.stage-bases i:not(.base-plate){width:16px;height:16px;border:1.5px solid #f1eee1;background:#101f2d;box-shadow:0 1px 2px #061b20;border-radius:2px}
 .stage-state>.stage-bases i.occupied:not(.base-plate){background:#ffda32;border-color:#fff6c8;box-shadow:0 0 10px #ffda32a0}
 .stage-state>.stage-bases .base-plate{left:50%;top:88.2%;width:14px;height:11px;background:#f5eee0}
+</style>
+<style id="led-1120x624-v54">
+/* Physical LED canvas; the SVG retains proportional scaling for 1080p HDMI. */
+#board{grid-template-rows:121px minmax(0,1fr);padding:8px;gap:7px;background:#080f19}
+#board .top-score{min-width:0;border:1px solid #3a546c;border-radius:9px;overflow:hidden}
+#board .top-score table{height:100%;border-collapse:collapse}
+#board .top-score tfoot{display:table-header-group}
+#board .top-score th{height:28px;font-size:17px;background:#172d43;color:#dce8f4}
+#board .top-score td{height:44px;font-size:29px;line-height:1;font-weight:760}
+#board .top-score td:first-child{font-size:24px;padding:0 8px}
+#board .top-score th:nth-last-child(4){background:#574225;color:#fff1a1}
+#board .top-score td.total{background:#2c271d;color:#ffe052;font-size:39px;font-weight:900}
+#board .top-score td:nth-last-child(-n+3),#board .top-score th:nth-last-child(-n+3){background:#1d354d}
+#board .main{grid-template-columns:202px minmax(0,1fr) 202px;gap:7px}
+#board .line{grid-template-rows:42px repeat(9,minmax(0,1fr));border-radius:9px;overflow:hidden;background:#111f30}
+#board .line h2{display:flex;align-items:center;justify-content:center;padding:0 8px;font-size:21px;line-height:1;white-space:nowrap;overflow:hidden}
+#board .line:first-child h2{background:#a91f3c}
+#board .line:last-child h2{background:#175ca8}
+#board .line .row{grid-template-columns:28px minmax(0,1fr) 34px;padding:0 5px;gap:4px;font-size:26px;font-weight:760;background:#122337}
+#board .line .row:nth-child(odd){background:#162b42}
+#board .line .row>span:first-child,#board .line .row>span:last-child{font-size:18px}
+#board .line .row.on{background:#ffdc43;color:#17212d;box-shadow:inset 5px 0 #fff4aa}
+#board .united-stage{grid-template-rows:50px minmax(0,1fr) 43px;gap:2px;padding:0 10px 5px;border-radius:9px}
+#board .united-stage:before{opacity:1;background:linear-gradient(180deg,#040a16b0,#050a1730 45%,#050b16cf)}
+#board .stage-top b{font-size:26px;border-radius:8px;padding:2px 15px}
+#board .stage-top span{font-size:16px}
+#board .stage-main{grid-template-columns:minmax(0,1fr) 172px minmax(0,1fr);gap:8px}
+#board .stage-player{grid-template-rows:minmax(0,1fr) 41px 72px}
+#board .stage-name{border-radius:8px}
+#board .stage-name small,#board .stage-name b{font-size:15px}
+#board .stage-name strong{font-size:28px}
+#board .stage-state{margin:9px 0 0;gap:13px;padding:8px 0;border-radius:10px;background:#071524cc;border:1px solid #647e9d99}
+#board .stage-counts{gap:6px}
+#board .stage-counts>div{grid-template-columns:28px 116px;gap:5px;line-height:38px}
+#board .stage-counts b{font-size:31px}
+#board .stage-counts .dot{width:32px;height:32px;border-color:#90a5ba}
+#board .stage-counts .dot.B{border-color:#9ef9bc}
+#board .stage-counts .dot.S{border-color:#fff0a9}
+#board .stage-counts .dot.O{border-color:#ff9eaa}
+#board .stage-state>.stage-bases{width:136px;height:108px}
+#board .stage-detail{padding:4px 4px 0;color:#ebf4ff}
+#board .stage-stats{gap:3px 4px}
+#board .stage-stats span{display:grid;justify-items:center;justify-content:center;padding:1px 0;font-size:12px;line-height:1.05}
+#board .stage-stats b{font-size:18px}
+#board .stage-pitch-tally{gap:8px;font-size:13px}
+#board .stage-pitch-tally b{font-size:27px}
+#board .stage-result{border-top:1px solid #a3bfd34d;gap:4px 6px}
+#board .stage-result span{font-size:14px;padding:2px 7px}
+#board .stage-result b{font-size:19px}
+#board .stage-result span.stage-event{flex:0 1 auto;min-width:0;max-width:168px}
 </style></head><body><svg id="displayViewport" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 624" preserveAspectRatio="xMinYMin meet" role="img" aria-label="야구 전광판"><foreignObject x="0" y="0" width="1120" height="624"><div xmlns="http://www.w3.org/1999/xhtml" id="board"></div><video xmlns="http://www.w3.org/1999/xhtml" id="hr-stage" hidden playsinline preload="auto" src="assets/ansan-hami-420.mp4" aria-label="함이 홈런 축하 영상"></video></foreignObject></svg><script src="sample-photos.js?v=18"></script><script>function playerPhoto(p){const src=typeof p?.[3]==='string'&&/^data:image\/(?:png|jpeg|webp);base64,/.test(p[3])?p[3]:'';return {src,sample:false};}</script><script src="team-mascots.js?v=1"></script><script src="display.js?v=arena-52"></script></body></html>
